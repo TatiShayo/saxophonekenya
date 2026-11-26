@@ -860,5 +860,49 @@ class TestPerformance(unittest.TestCase):
         lines = len(self.index.splitlines())
         self.assertLess(lines, 1_600, f"index.html should be ~1,300 lines, found {lines}")
 
+    def test_csp_allows_google_fonts_stylesheet(self):
+        """Without https://fonts.googleapis.com in style-src, CSP blocks webfonts."""
+        import json
+        config = json.loads((REPO_DIR / "vercel.json").read_text(encoding="utf-8"))
+        csps = [
+            h["value"]
+            for e in config.get("headers", [])
+            for h in e.get("headers", [])
+            if h["key"] == "Content-Security-Policy"
+        ]
+        self.assertTrue(csps, "vercel.json must define Content-Security-Policy")
+        self.assertIn("https://fonts.googleapis.com", csps[0])
+        self.assertIn("https://fonts.gstatic.com", csps[0])
+
+    def test_vercelignore_blocks_internal_directories(self):
+        vi = REPO_DIR / ".vercelignore"
+        self.assertTrue(vi.exists(), ".vercelignore must exist to protect private files")
+        body = vi.read_text(encoding="utf-8")
+        for secret_dir in ["docs", "emails-outbox", "tests", "skills", "*.py"]:
+            self.assertIn(secret_dir, body, f".vercelignore must exclude {secret_dir}")
+
+    def test_sitemap_matches_robots_policy(self):
+        """A URL disallowed in robots.txt must not be submitted in sitemap.xml."""
+        sitemap = (REPO_DIR / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertNotIn("rate-card.html", sitemap)
+        self.assertIn("https://saxophonekenya.com/", sitemap)
+
+    def test_webp_media_and_og_image_exist(self):
+        for rel in ["media/img-3609.webp", "media/og-image.jpg", "media/icon-192.png", "media/icon-512.png"]:
+            self.assertTrue((REPO_DIR / rel).exists(), f"Optimized media missing: {rel}")
+
+    def test_video_object_schema_present(self):
+        self.assertIn('"@type": "VideoObject"', self.index)
+
+    def test_no_quoted_slot_data_attributes(self):
+        """Slot buttons must not wrap dataset values in literal single quotes."""
+        self.assertNotIn('data-package="\'', self.index)
+        self.assertNotIn('data-label="\'', self.index)
+
+    def test_photo_lightbox_present(self):
+        self.assertIn('id="photo-lightbox-modal"', self.index)
+        self.assertIn('data-action="close-photo-lightbox"', self.index)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -11,7 +11,7 @@
  *  - closeDrawer() was a bare global relied upon by inline onclick handlers.
  */
 
-import { qs, qsa, openExternal } from './utils.js';
+import { qs, qsa, openExternal, onThrottledScroll } from './utils.js';
 import { CONFIG } from './config.js';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -167,6 +167,14 @@ export function initNav() {
   window.matchMedia('(min-width: 861px)').addEventListener?.('change', (e) => {
     if (e.matches) setDrawer(false);
   });
+
+  /* Subtle scroll elevation on the fixed glass navbar. */
+  const navBar = qs('nav');
+  if (navBar) {
+    const syncNavScroll = () => navBar.classList.toggle('nav-scrolled', window.scrollY > 36);
+    syncNavScroll();
+    onThrottledScroll(syncNavScroll);
+  }
 
   initScrollSpy();
   initAnchorScroll();

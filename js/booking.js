@@ -201,13 +201,64 @@ function handleDirectBookingSubmit(event) {
   );
 }
 
-   Moodboard viewer
+/* --------------------------------------------------------------------------
+   Moodboard lightbox viewer (accessible dialog with Escape + focus restore)
    -------------------------------------------------------------------------- */
 
-function openPhotoViewer(title) {
-  showToast(`Viewing: ${title} (@ojiespov)`);
+const lightbox = { overlay: null, img: null, title: null, meta: null, closeBtn: null, lastFocus: null };
+
+function ensureLightbox() {
+  if (lightbox.overlay) return lightbox.overlay;
+  const overlay = qs('#photo-lightbox-modal');
+  if (!overlay) return null;
+  lightbox.overlay = overlay;
+  lightbox.img = qs('#photo-lightbox-img', overlay);
+  lightbox.title = qs('#photo-lightbox-title', overlay);
+  lightbox.meta = qs('#photo-lightbox-meta', overlay);
+  lightbox.closeBtn = qs('.photo-lightbox-close', overlay);
+  return overlay;
 }
 
+function openPhotoViewer(title, src, meta) {
+  const overlay = ensureLightbox();
+  if (!overlay || !src) {
+    showToast(`Viewing: ${title || 'Gallery photo'} (@ojiespov)`);
+    return;
+  }
+  lightbox.lastFocus = document.activeElement;
+  if (lightbox.img) {
+    lightbox.img.src = src;
+    lightbox.img.alt = title || 'Frederic Sax Ke live performance photography';
+  }
+  safeSetText(lightbox.title, title || 'Performance Photography');
+  safeSetText(lightbox.meta, meta || '@ojiespov • Nairobi, Kenya');
+
+  overlay.classList.add('active');
+  overlay.removeAttribute('aria-hidden');
+  document.body.style.overflow = 'hidden';
+  lightbox.closeBtn?.focus();
+}
+
+function closePhotoViewer() {
+  if (!lightbox.overlay || !lightbox.overlay.classList.contains('active')) return;
+  lightbox.overlay.classList.remove('active');
+  lightbox.overlay.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (lightbox.lastFocus instanceof HTMLElement) lightbox.lastFocus.focus();
+}
+
+function jumpToCalendarPicker() {
+  const stream = qs('#bnb-calendar-stream');
+  if (!stream) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  stream.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  const firstOpen = stream.querySelector('.bnb-day-cell[tabindex="0"]');
+  if (firstOpen instanceof HTMLElement) {
+    window.setTimeout(() => firstOpen.focus(), reduced ? 0 : 300);
+  }
+}
+
+/* --------------------------------------------------------------------------
    Init
    -------------------------------------------------------------------------- */
 
@@ -221,27 +272,33 @@ export function initBooking() {
     chip.addEventListener('click', () => selectSlotType(chip, name));
   }
 
-  /* The calendar module owns range state; keep it in sync with the form. */
-  document.addEventListener('fsk:package-selected', () => {
-    /* already applied by selectSlotType via setAirbnbReservationPackage */
+  /* Prevent past date selection natively on the booking form */
+  const formDate = qs('#form-date');
+  if (formDate) formDate.min = formatISODate(new Date());
+
+  /* Close photo lightbox on Escape */
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && lightbox.overlay?.classList.contains('active')) {
+      closePhotoViewer();
+    }
   });
 
   /* Contact form */
   const form = qs('#direct-booking-form');
   if (form) {
     form.addEventListener('submit', handleDirectBookingSubmit);
-    /* Clear an error as soon as the user starts fixing it. */
     for (const input of form.querySelectorAll('input, select, textarea')) {
       input.addEventListener('input', () => clearFieldError(input));
     }
   }
 
-  /* Global hooks used by markup and by the legacy inline handlers. */
   window.selectSlotType = selectSlotType;
   window.selectPackageAndScroll = selectPackageAndScroll;
   window.fillFormWithSelectedDate = fillFormWithSelectedDate;
   window.handleDirectBookingSubmit = handleDirectBookingSubmit;
   window.openPhotoViewer = openPhotoViewer;
+  window.closePhotoViewer = closePhotoViewer;
+  window.jumpToCalendarPicker = jumpToCalendarPicker;
 }
 
 export {
@@ -249,5 +306,8 @@ export {
   selectPackageAndScroll,
   fillFormWithSelectedDate,
   handleDirectBookingSubmit,
-  selectMatchingOption
+  selectMatchingOption,
+  openPhotoViewer,
+  closePhotoViewer,
+  jumpToCalendarPicker
 };

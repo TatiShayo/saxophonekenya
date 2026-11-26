@@ -23,29 +23,60 @@
     </div>
 
     <div class="phone-gallery-grid">
-      <button type="button" class="phone-shot-item" data-action="open-photo" data-title="Private dinner sax serenading">
-        <img src="IMG_3608.PNG" alt="Private dinner performance" width="800" height="1000" loading="lazy" decoding="async">
+      <button type="button" class="phone-shot-item" data-action="open-photo"
+              data-title="Private dinner sax serenading" data-src="media/img-3608.webp">
+        <picture>
+          <source srcset="media/img-3608.webp" type="image/webp">
+          <img src="IMG_3608.PNG" alt="Private dinner performance" width="1000" height="1332" loading="lazy" decoding="async">
+        </picture>
         <span class="phone-shot-hover">
           <span class="phone-shot-title">Private dinner serenade</span>
           <span class="phone-shot-meta">@ojiespov &bull; Nairobi</span>
         </span>
       </button>
 
-      <button type="button" class="phone-shot-item" data-action="open-photo" data-title="Wedding ceremony low fog first dance">
-        <img src="IMG_3612.PNG" alt="Wedding first dance" width="800" height="1000" loading="lazy" decoding="async">
+      <button type="button" class="phone-shot-item" data-action="open-photo"
+              data-title="Wedding ceremony low fog first dance" data-src="media/img-3612.webp">
+        <picture>
+          <source srcset="media/img-3612.webp" type="image/webp">
+          <img src="IMG_3612.PNG" alt="Wedding first dance" width="886" height="1920" loading="lazy" decoding="async">
+        </picture>
         <span class="phone-shot-hover">
           <span class="phone-shot-title">First dance low fog moment</span>
           <span class="phone-shot-meta">@ojiespov &bull; Karen Country Club</span>
         </span>
       </button>
 
-      <button type="button" class="phone-shot-item" data-action="open-photo" data-title="VIP lounge saxophone atmospheric mood">
-        <img src="IMG_3611.PNG" alt="VIP lounge saxophone performance" width="800" height="1000" loading="lazy" decoding="async">
+      <button type="button" class="phone-shot-item" data-action="open-photo"
+              data-title="VIP lounge saxophone atmospheric mood" data-src="media/img-3611.webp">
+        <picture>
+          <source srcset="media/img-3611.webp" type="image/webp">
+          <img src="IMG_3611.PNG" alt="VIP lounge saxophone performance" width="1000" height="1334" loading="lazy" decoding="async">
+        </picture>
         <span class="phone-shot-hover">
           <span class="phone-shot-title">VIP lounge neon atmosphere</span>
           <span class="phone-shot-meta">@ojiespov &bull; Westlands</span>
         </span>
       </button>
+    </div>
+  </div>
+
+  <!-- Accessible Photo Lightbox Modal -->
+  <div class="photo-lightbox-overlay" id="photo-lightbox-modal" data-backdrop="true"
+       role="dialog" aria-modal="true" aria-labelledby="photo-lightbox-title" aria-hidden="true">
+    <div class="photo-lightbox-card" role="document">
+      <button type="button" class="photo-lightbox-close" data-action="close-photo-lightbox"
+              aria-label="Close photo viewer">&times;</button>
+      <img id="photo-lightbox-img" class="photo-lightbox-img" src="media/img-3608.webp"
+           alt="Frederic Sax Ke live performance photography" decoding="async">
+      <div class="photo-lightbox-caption">
+        <div>
+          <h4 id="photo-lightbox-title" class="photo-lightbox-title">Performance Photography</h4>
+          <p id="photo-lightbox-meta" class="photo-lightbox-meta">@ojiespov &bull; Nairobi, Kenya</p>
+        </div>
+        <a class="btn-glass-secondary photo-lightbox-link" href="https://www.instagram.com/ojiespov/"
+           target="_blank" rel="noopener noreferrer">Follow @ojiespov</a>
+      </div>
     </div>
   </div>
 </section>

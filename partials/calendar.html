@@ -180,14 +180,14 @@
             <span class="rating-score">5.0</span>
             <span class="rating-count">(38)</span>
             <span class="rating-sep" aria-hidden="true">&bull;</span>
-            <span class="rating-badge">Superhost</span>
+            <span class="rating-badge">Verified Artist</span>
           </div>
         </div>
 
         <div class="airbnb-segmented-box">
           <div class="segmented-row-top">
             <button type="button" class="segmented-cell cell-date" id="cal-pick-date-btn"
-                    title="Jump to the date picker">
+                    data-action="jump-to-calendar" title="Jump to the date picker">
               <span class="segmented-label">Performance date</span>
               <span class="segmented-value" id="cal-selected-date-text">Select performance dates</span>
             </button>
@@ -301,7 +301,7 @@
   </div>
 
   <!-- Performance slot modal. Focus trap + Escape handled in js/airbnb-calendar.js -->
-  <div class="bnb-slot-modal-overlay" id="bnb-slot-modal" data-action="close-slot-modal" data-backdrop="true">
+  <div class="bnb-slot-modal-overlay" id="bnb-slot-modal" data-backdrop="true">
     <div class="bnb-slot-modal-card" role="document">
       <div class="bnb-modal-head">
         <h4 id="bnb-slot-modal-title">Select performance slot</h4>
@@ -314,8 +314,10 @@
 
       <div class="bnb-slot-options-list" role="group" aria-labelledby="bnb-slot-modal-title">
         <button type="button" class="bnb-slot-opt selected" aria-pressed="true"
+                data-action="select-slot"
                 data-slot="Evening Set (18:00 &#8211; 22:00)"
-                data-action="select-slot" data-slot="'Evening Set (18:00 &#8211; 22:00)'" data-label="'Evening Reception &amp; Cocktail'" data-package="'Full Wedding Day Package'">
+                data-label="Evening Reception &amp; Cocktail"
+                data-package="Full Wedding Day Package">
           <span>
             <span class="bnb-slot-opt-title">Evening Set (18:00 – 22:00)</span>
             <span class="bnb-slot-opt-desc">Cocktail reception &amp; dinner party &bull; full soundcheck</span>
@@ -324,8 +326,10 @@
         </button>
 
         <button type="button" class="bnb-slot-opt" aria-pressed="false"
+                data-action="select-slot"
                 data-slot="Afternoon Set (14:00 &#8211; 17:30)"
-                data-action="select-slot" data-slot="'Afternoon Set (14:00 &#8211; 17:30)'" data-label="'Afternoon Cocktail &amp; High Tea'" data-package="'Cocktail Hour Sax'">
+                data-label="Afternoon Cocktail &amp; High Tea"
+                data-package="Cocktail Hour Sax">
           <span>
             <span class="bnb-slot-opt-title">Afternoon Set (14:00 – 17:30)</span>
             <span class="bnb-slot-opt-desc">Garden wedding, sunset drinks &amp; high-society lounge</span>
@@ -334,8 +338,10 @@
         </button>
 
         <button type="button" class="bnb-slot-opt" aria-pressed="false"
+                data-action="select-slot"
                 data-slot="Ceremony Set (10:00 &#8211; 13:00)"
-                data-action="select-slot" data-slot="'Ceremony Set (10:00 &#8211; 13:00)'" data-label="'Morning Vows &amp; Processional'" data-package="'Ceremony Sax Only'">
+                data-label="Morning Vows &amp; Processional"
+                data-package="Ceremony Sax Only">
           <span>
             <span class="bnb-slot-opt-title">Ceremony Set (10:00 – 13:00)</span>
             <span class="bnb-slot-opt-desc">Church or vow exchange &bull; prelude, bridal walk &amp; recessional</span>
@@ -344,8 +350,10 @@
         </button>
 
         <button type="button" class="bnb-slot-opt" aria-pressed="false"
+                data-action="select-slot"
                 data-slot="All-Day VIP Access (10:00 &#8211; 23:00)"
-                data-action="select-slot" data-slot="'All-Day VIP Access (10:00 &#8211; 23:00)'" data-label="'Full Day Exclusive Residency'" data-package="'Full Wedding Day Package'">
+                data-label="Full Day Exclusive Residency"
+                data-package="Full Wedding Day Package">
           <span>
             <span class="bnb-slot-opt-title">All-Day VIP Access (10:00 – 23:00)</span>
             <span class="bnb-slot-opt-desc">Ceremony + cocktail + dinner + after-party live sax duo</span>

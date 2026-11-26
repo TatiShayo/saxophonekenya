@@ -951,3 +951,108 @@
 }
 
 .noscript-banner a { color: var(--accent-primary); text-decoration: underline; }
+
+
+/* ---- Picture wrappers & Photo Lightbox Modal ----------------------------- */
+.bio-portrait-frame picture,
+.wedding-photo-card picture,
+.phone-shot-item picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.photo-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 5, 8, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-out-expo), visibility 0.25s ease;
+}
+
+.photo-lightbox-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.photo-lightbox-card {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.photo-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--accent-border);
+  background: rgba(8, 7, 10, 0.85);
+  color: var(--accent-light);
+  font-size: 24px;
+  line-height: 1;
+  transition: var(--transition-fast);
+}
+
+.photo-lightbox-close:hover {
+  background: var(--accent-primary);
+  color: var(--ink-on-accent);
+}
+
+.photo-lightbox-img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #060508;
+}
+
+.photo-lightbox-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.photo-lightbox-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-pure);
+}
+
+.photo-lightbox-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.photo-lightbox-link {
+  padding: 9px 18px;
+  font-size: 11px;
+}

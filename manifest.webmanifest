@@ -13,13 +13,19 @@
   "categories": ["music", "entertainment", "business"],
   "icons": [
     {
-      "src": "IMG_3609.PNG",
+      "src": "media/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "media/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "IMG_3609.PNG",
+      "src": "media/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -37,9 +43,9 @@
       "url": "/rate-card.html"
     },
     {
-      "name": "WhatsApp booking",
+      "name": "Book performance",
       "short_name": "Book",
-      "url": "https://wa.me/254745163122"
+      "url": "/#contact"
     }
   ]
 }

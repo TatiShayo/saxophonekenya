@@ -7,12 +7,19 @@ on:
     branches: [ master, main ]
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci || npm install
-      - run: npm test --if-present
+      - name: Validate HTML build integrity
+        run: python build.py --check
+      - name: Run full hermetic test suite
+        run: python -m unittest tests.test_frederic_sax_suite -v
+      - name: Syntax-check all ES modules
+        run: for f in js/*.js; do node --check "$f"; done

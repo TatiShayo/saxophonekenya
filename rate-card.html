@@ -5,16 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08070a">
   <link rel="canonical" href="https://saxophonekenya.com/rate-card.html">
-  <meta property="og:image" content="https://saxophonekenya.com/IMG_3609.PNG">
+  <meta property="og:image" content="https://saxophonekenya.com/media/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="Frederic Sax Ke  -  Official Rate Card & Performance Pricing. Luxury Saxophonist in Nairobi, Kenya.">
-  <meta name="robots" content="noindex">
-  <title>Rate Card | Frederic Sax Ke  -  Luxury Saxophonist Nairobi</title>
+  <meta name="description" content="Frederic Sax Ke — Official Rate Card & Performance Pricing. Luxury Saxophonist in Nairobi, Kenya.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rate Card | Frederic Sax Ke — Luxury Saxophonist Nairobi</title>
 
-  <!-- Google Fonts: Cinzel & Plus Jakarta Sans & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">  <!-- Webfonts: fetched non-render-blocking, applied by js/app.js -->
+  <!-- Webfonts: non-render-blocking load, activated by js/fonts.js -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -28,10 +25,11 @@
   <link rel="stylesheet" href="css/rate-card.css">
   <link rel="stylesheet" href="css/print.css">
 
-  <link rel="icon" href="IMG_3609.PNG" type="image/png">
-  <link rel="apple-touch-icon" href="IMG_3609.PNG">
+  <link rel="icon" href="media/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="media/icon-512.png" sizes="512x512">
 </head>
 <body>
+  <div class="toast-container" id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
 
   <div class="page-bg"></div>
 
@@ -229,7 +227,7 @@
 
     <!-- Booking CTA -->
     <div class="booking-cta-panel">
-      <div class="doc-kicker" class="doc-kicker doc-kicker--center">Ready to Book?</div>
+      <div class="doc-kicker doc-kicker--center">Ready to Book?</div>
       <h2 class="cta-headline">Secure Your <span>Date Today</span></h2>
       <p class="cta-subtext">
         Click any package above or use the booking button below to send your event details directly to Frederic's WhatsApp for instant date verification.
@@ -249,7 +247,7 @@
         </a>
       </div>
 
-      <a href="https://wa.me/254745163122?text=Hi%20Frederic%20Sax%20Ke%2C%20I%20viewed%20your%20Rate%20Card%20and%20would%20like%20to%20chat%20directly." target="_blank" rel="noopener" class="cta-quick-chat">
+      <a href="https://wa.me/254745163122?text=Hi%20Frederic%20Sax%20Ke%2C%20I%20viewed%20your%20Rate%20Card%20and%20would%20like%20to%20chat%20directly." target="_blank" rel="noopener noreferrer" class="cta-quick-chat">
         Or start a quick WhatsApp chat directly &rarr;
       </a>
 
@@ -301,28 +299,32 @@
       <!-- Booking Form -->
       <form id="rate-card-booking-form" novalidate>
         <div class="modal-form-grid">
-          <div class="form-group">
+          <div class="form-group form-field">
             <label for="modal-name" class="form-label">Full Name / Organization *</label>
             <input type="text" id="modal-name" class="form-input" placeholder="e.g. David Mwangi / Safaricom Ltd" required autocomplete="name">
+            <p class="form-error">Please enter your name.</p>
           </div>
 
-          <div class="form-group">
+          <div class="form-group form-field">
             <label for="modal-phone" class="form-label">WhatsApp / Phone *</label>
             <input type="tel" id="modal-phone" class="form-input" placeholder="e.g. +254 712 345 678" required autocomplete="tel">
+            <p class="form-error">Enter a reachable phone or WhatsApp number.</p>
           </div>
 
-          <div class="form-group">
+          <div class="form-group form-field">
             <label for="modal-date" class="form-label">Performance Date *</label>
             <input type="date" id="modal-date" class="form-input" required>
+            <p class="form-error">Choose a date in the future.</p>
           </div>
 
-          <div class="form-group">
+          <div class="form-group form-field">
             <label for="modal-venue" class="form-label">Event Venue &amp; City *</label>
             <input type="text" id="modal-venue" class="form-input" placeholder="e.g. Windsor Golf Hotel, Nairobi" required>
+            <p class="form-error">Tell us the venue and city.</p>
           </div>
         </div>
 
-        <div class="form-group" class="form-group form-group--spaced">
+        <div class="form-group form-group--spaced">
           <label for="modal-pkg-select" class="form-label">Selected Performance Package</label>
           <select id="modal-pkg-select" class="form-select">
             <option value="Solo Sax • Cocktail Hour" data-kes="KES 25,000" data-usd="$190">Solo Sax • Cocktail Hour (1  -  1.5 Hours)</option>
@@ -334,7 +336,7 @@
           </select>
         </div>
 
-        <div class="form-group" class="form-group form-group--spaced">
+        <div class="form-group form-group--spaced">
           <label for="modal-notes" class="form-label">Event Details, Repertoire &amp; Special Requests</label>
           <textarea id="modal-notes" class="form-textarea" placeholder="Tell us about the event schedule, preferred songs (first dance, entrance), estimated guests, and acoustic preferences..."></textarea>
         </div>

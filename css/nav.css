@@ -19,6 +19,12 @@ nav {
   transition: var(--transition-smooth);
 }
 
+nav.nav-scrolled {
+  background: rgba(8, 7, 10, 0.96);
+  border-bottom-color: var(--accent-border);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+}
+
 /* Brand -------------------------------------------------------------------- */
 .nav-brand {
   display: flex;

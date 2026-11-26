@@ -44,14 +44,7 @@ function registerActions() {
   registerAction('set-tolerance', (element) => window.setAirbnbTolerance(element, element.dataset.tolerance));
   registerAction('clear-dates', () => window.clearAirbnbDates());
   registerAction('open-slot-modal', () => window.openSlotChangeModal());
-  registerAction('close-slot-modal', (element) => {
-    /* Only the backdrop closes on a direct click; callers use the button. */
-    if (element.dataset.backdrop === 'true') {
-      window.closeSlotChangeModal();
-      return;
-    }
-    window.closeSlotChangeModal();
-  });
+  registerAction('close-slot-modal', () => window.closeSlotChangeModal());
   registerAction('select-slot', (element) => {
     window.selectPerformanceSlot(element.dataset.slot, element.dataset.label, element.dataset.package);
   });
@@ -59,10 +52,17 @@ function registerActions() {
     window.dispatchAirbnbReservationWhatsApp(element.dataset.simulate === 'true');
   });
   registerAction('fill-form-date', () => window.fillFormWithSelectedDate());
+  registerAction('jump-to-calendar', () => window.jumpToCalendarPicker?.());
 
   /* Booking */
   registerAction('select-package', (element) => window.selectPackageAndScroll(element.dataset.package));
-  registerAction('open-photo', (element) => window.openPhotoViewer(element.dataset.title));
+  registerAction('open-photo', (element) => {
+    const img = element.querySelector('img');
+    const src = element.dataset.src || img?.currentSrc || img?.getAttribute('src') || '';
+    const meta = element.querySelector('.phone-shot-meta')?.textContent?.trim() || '@ojiespov';
+    window.openPhotoViewer(element.dataset.title, src, meta);
+  });
+  registerAction('close-photo-lightbox', () => window.closePhotoViewer?.());
 
   /* Portal */
   registerAction('download-contract', () => window.downloadSampleContract());
@@ -83,17 +83,13 @@ function registerActions() {
  */
 function initModalBackdrops() {
   document.addEventListener('click', (event) => {
-    if (event.target !== event.currentTarget) return;
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+    if (target.dataset.backdrop !== 'true') return;
 
-    for (const id of ['bnb-slot-modal', 'booking-modal-overlay']) {
-      const overlay = document.getElementById(id);
-      if (!overlay) continue;
-      if (overlay.dataset.backdrop === 'true' && event.target === overlay) {
-        if (id === 'bnb-slot-modal') window.closeSlotChangeModal?.();
-        else window.closeBookingModal?.();
-        return;
-      }
-    }
+    if (target.id === 'bnb-slot-modal') window.closeSlotChangeModal?.();
+    else if (target.id === 'booking-modal-overlay') window.closeBookingModal?.();
+    else if (target.id === 'photo-lightbox-modal') window.closePhotoViewer?.();
   });
 }
 

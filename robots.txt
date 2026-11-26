@@ -2,16 +2,20 @@ User-agent: *
 Allow: /
 
 # The rate card is intentionally withheld from search indexes: pricing is a
-# gated document shared on request (see CONTEXT.md, "Rate Card Separation").
-# Remove the next line if that policy ever changes.
+# gated document shared on request.
 Disallow: /rate-card.html
+Disallow: /rate-card
 
-# Deployable artefacts and developer tooling. These should never be crawled.
+# Internal directories & build tooling (also excluded via .vercelignore)
 Disallow: /*.zip$
 Disallow: /partials/
+Disallow: /docs/
+Disallow: /emails-outbox/
+Disallow: /new-emails-outbox/
+Disallow: /EVIDENCE/
+Disallow: /skills/
+Disallow: /tests/
 Disallow: /build.py$
-
-# Never index the test harness or the build manifest.
 Disallow: /build.config.json
 
 Sitemap: https://saxophonekenya.com/sitemap.xml

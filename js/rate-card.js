@@ -71,9 +71,13 @@ function setCurrency(next) {
     btn.setAttribute('aria-pressed', String(active));
   }
 
-  /* Table cells */
+  /* Table cells + alternate currency sub-label */
   for (const cell of document.querySelectorAll('.price-amount[data-kes][data-usd]')) {
     safeSetText(cell, cell.dataset[currency]);
+    const alt = cell.parentElement?.querySelector('.price-usd');
+    if (alt) {
+      safeSetText(alt, currency === 'kes' ? `≈ ${cell.dataset.usd} USD` : `≈ ${cell.dataset.kes}`);
+    }
   }
 
   /* Modal select labels */
@@ -82,6 +86,7 @@ function setCurrency(next) {
     safeSetText(option, meta ? meta.label : `${option.value} (${option.dataset[currency]})`);
   }
 
+  syncSelectedPackageFromDropdown();
   syncPricingNote();
 }
 
@@ -158,8 +163,10 @@ function openBookingModal(packageName) {
   const date = qs('#modal-date');
   if (date) date.min = formatISODate(new Date());
 
-  const title = qs('#booking-modal-title');
+  const title = qs('#modal-title') || qs('#booking-modal-title');
   if (title && packageName) title.textContent = `Inquire — ${packageName}`;
+
+  syncSelectedPackageFromDropdown();
 
   dialog.overlay.classList.add('active');
   dialog.overlay.removeAttribute('aria-hidden');

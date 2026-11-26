@@ -1,0 +1,30 @@
+# Internal / non-public directories (never deploy to public static host)
+.git
+.github
+.agents
+docs
+emails-outbox
+new-emails-outbox
+EVIDENCE
+skills
+tests
+partials
+_media_backup
+__pycache__
+
+# Developer tooling, docs, and audit logs
+*.py
+*.pyc
+*.md
+*.jsonl
+*.zip
+Dockerfile
+.dockerignore
+README_HOSTING.txt
+build.config.json
+FINDINGS.json
+PREFLIGHT.json
+RUN_MANIFEST.json
+TASK_LEDGER.json
+TEST_RESULTS.json
+package.json

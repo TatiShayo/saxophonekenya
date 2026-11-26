@@ -38,12 +38,21 @@ function wireCard(box) {
     box.appendChild(affordance);
   }
 
+  const pauseOthers = () => {
+    for (const other of document.querySelectorAll('.cinema-video-box video')) {
+      if (other !== video && !other.paused) other.pause();
+    }
+    const heroVideo = qs('#hero-video-player');
+    if (heroVideo && !heroVideo.muted) {
+      heroVideo.muted = true;
+      const btn = qs('#sound-btn');
+      if (btn) btn.setAttribute('aria-pressed', 'false');
+    }
+  };
+
   const toggle = () => {
     if (video.paused || video.ended) {
-      /* Pause the other reels so only one soundtrack plays at a time. */
-      for (const other of document.querySelectorAll('.cinema-video-box video')) {
-        if (other !== video && !other.paused) other.pause();
-      }
+      pauseOthers();
       const attempt = video.play?.();
       if (attempt && typeof attempt.catch === 'function') {
         attempt.catch(() => showToast('Tap the video again to start playback'));
@@ -58,26 +67,25 @@ function wireCard(box) {
     toggle();
   });
 
-  /* Clicking the video surface itself is still a toggle, but only when the
-     click did not land on the native control bar. */
-  box.addEventListener('click', (event) => {
-    if (event.target.closest('.cinema-play-affordance')) return;
-    toggle();
+  video.addEventListener('play', () => {
+    pauseOthers();
+    syncAffordance(box, video, affordance);
   });
 
-  ['play', 'pause', 'ended'].forEach((evt) => {
+  ['pause', 'ended'].forEach((evt) => {
     video.addEventListener(evt, () => syncAffordance(box, video, affordance));
   });
 
-  /* Videos far below the fold must not buffering-load on first paint.
-     They already carry preload="metadata"; this stops the download of the
-     full file until the user actually plays one. */
+  /* Keep videos at preload="none" until near viewport so initial load stays fast. */
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        video.preload = entry.isIntersecting ? 'metadata' : 'none';
+        if (entry.isIntersecting) {
+          video.preload = 'metadata';
+          observer.unobserve(video);
+        }
       }
-    }, { rootMargin: '200px' });
+    }, { rootMargin: '180px' });
     observer.observe(video);
   }
 
@@ -85,7 +93,8 @@ function wireCard(box) {
 }
 
 export function initVideos() {
-  if (prefersReducedMotion()) return; /* never autoplay anything */
+  /* Never skip wiring play controls under prefers-reduced-motion:
+     users still click Play intentionally; only autoplay is suppressed. */
   qsa('.cinema-video-box').forEach(wireCard);
 }
 

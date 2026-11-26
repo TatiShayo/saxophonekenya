@@ -1,13 +1,16 @@
 <header class="hero" id="home">
   <div class="hero-video-wrap">
-    <img class="hero-video-fallback"
-         src="IMG_3609.PNG"
-         alt=""
-         width="1200"
-         height="675"
-         fetchpriority="high"
-         decoding="sync"
-         aria-hidden="true">
+    <picture>
+      <source srcset="media/img-3609.webp" type="image/webp">
+      <img class="hero-video-fallback"
+           src="IMG_3609.PNG"
+           alt=""
+           width="1000"
+           height="1329"
+           fetchpriority="high"
+           decoding="async"
+           aria-hidden="true">
+    </picture>
     <video class="hero-bg-video"
            id="hero-video-player"
            autoplay
@@ -15,9 +18,9 @@
            loop
            playsinline
            preload="metadata"
-           poster="IMG_3609.PNG"
-           width="1200"
-           height="675"
+           poster="media/img-3609.webp"
+           width="812"
+           height="1080"
            aria-hidden="true">
       <source src="IMG_3610.MP4" type="video/mp4">
     </video>

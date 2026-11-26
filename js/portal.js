@@ -15,13 +15,14 @@
  *    could be invoiced.
  */
 
-import { qs, qsa, el, safeSetText, formatISODate, isFutureDate } from './utils.js';
+import { qs, qsa, el, safeSetText, formatISODate, isFutureDate, markFieldError, clearFieldError } from './utils.js';
 import { showToast } from './toast.js';
 import { CONFIG } from './config.js';
 
 const PRINT_CLASS = 'printing-invoice';
 const PRINT_RESET_MS = 4000;
 
+/* --------------------------------------------------------------------------
    Tabs
    -------------------------------------------------------------------------- */
 
@@ -34,7 +35,7 @@ function switchPortalTab(tab) {
     const active = key === tab;
     view.hidden = !active;
     view.setAttribute('role', 'tabpanel');
-    view.setAttribute('aria-labelledby', `${key}-tab`);
+    view.setAttribute('aria-labelledby', `tab-${key}-btn`);
   }
 
   for (const [key, button] of Object.entries(buttons)) {
@@ -44,6 +45,12 @@ function switchPortalTab(tab) {
     button.setAttribute('aria-selected', String(active));
     button.setAttribute('role', 'tab');
     button.tabIndex = active ? 0 : -1;
+  }
+
+  /* Auto-populate invoice preview on first visit so it is never blank. */
+  if (tab === 'invoice') {
+    const preview = qs('#invoice-preview');
+    if (preview && !preview.hasChildNodes()) buildInvoicePreview(true);
   }
 }
 
@@ -95,10 +102,12 @@ function printInvoice() {
     showToast('Preview the invoice first, then print.');
     return;
   }
+  if (!preview.hasChildNodes()) buildInvoicePreview(true);
   showToast('Preparing your invoice for print...');
   printOnly(PRINT_CLASS, '#invoice-view');
 }
 
+/* --------------------------------------------------------------------------
    Invoice generator
    -------------------------------------------------------------------------- */
 
@@ -117,7 +126,7 @@ function invoiceLine(term, value) {
   ]);
 }
 
-function buildInvoicePreview() {
+function buildInvoicePreview(silent = false) {
   const host = qs('#invoice-preview');
   if (!host) return;
 
@@ -125,6 +134,24 @@ function buildInvoicePreview() {
   const date = qs('#inv-date');
   const pkg = qs('#inv-package');
   const status = qs('#inv-status');
+
+  if (!silent) {
+    let valid = true;
+    if (client && !client.value.trim()) {
+      markFieldError(client, 'Please enter the client or organisation name.');
+      valid = false;
+    } else if (client) clearFieldError(client);
+
+    if (date && (!date.value || !isFutureDate(date.value))) {
+      markFieldError(date, 'Choose a date in the future.');
+      valid = false;
+    } else if (date) clearFieldError(date);
+
+    if (!valid) {
+      showToast('Please fix the highlighted invoice fields.');
+      return;
+    }
+  }
 
   const pkgMeta = PACKAGE_PRICES[pkg?.value];
   const ref = `FSK-INV-${date?.value ? date.value.replace(/-/g, '') : 'DRAFT'}`;
@@ -134,10 +161,10 @@ function buildInvoicePreview() {
     invoiceLine('Prepared for', client?.value.trim() || '—'),
     invoiceLine('Performance date', date?.value || '—'),
     invoiceLine('Package', pkg?.value || '—'),
-    invoiceLine('Investment', pkgMeta ? pkgMeta.kes : 'On quotation'),
+    invoiceLine('Investment', pkgMeta ? `${pkgMeta.kes} (${pkgMeta.usd})` : 'On quotation'),
     invoiceLine('Payment status', status?.value || '—'),
     invoiceLine('Artist', `${CONFIG.ARTIST_LEGAL} (${CONFIG.ARTIST_STAGE})`),
-    invoiceLine('Business contact', CONFIG.EMAIL),
+    invoiceLine('Business contact', `${CONFIG.EMAIL} · ${CONFIG.WHATSAPP_DISPLAY}`),
     invoiceLine('Deposit terms', '50% to hold the date · balance on the event day')
   ];
 
@@ -146,7 +173,7 @@ function buildInvoicePreview() {
     el('dl', { class: 'invoice-lines' }, lines)
   );
 
-  showToast(`Invoice ${ref} previewed for ${client?.value.trim() || 'client'}.`);
+  if (!silent) showToast(`Invoice ${ref} previewed for ${client?.value.trim() || 'client'}.`);
 }
 
 function initInvoiceForm() {
