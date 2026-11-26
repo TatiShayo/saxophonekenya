@@ -230,3 +230,44 @@ nav.nav-scrolled {
 .mobile-drawer[aria-hidden="true"] {
   visibility: hidden;
 }
+
+
+/* ---- Discreet Floating Concierge Pill ----------------------------------- */
+.floating-concierge {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: calc(var(--z-nav) - 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent-rich));
+  color: var(--ink-on-accent);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(212, 178, 140, 0.35);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-out-expo), transform 0.28s var(--ease-out-expo), filter 0.2s ease;
+}
+
+.floating-concierge.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.floating-concierge:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+@media print {
+  .floating-concierge { display: none !important; }
+}

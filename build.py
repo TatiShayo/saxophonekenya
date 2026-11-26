@@ -97,6 +97,7 @@ SHELL = """<!DOCTYPE html>
 <main class="site-main-flow" id="main">
 {bio}
 {videos}
+{repertoire}
 {calendar}
 {weddings}
 {ratecard}
@@ -119,6 +120,7 @@ def build_document() -> str:
         "marquee": read_partial("marquee"),
         "bio": read_partial("bio"),
         "videos": read_partial("videos"),
+        "repertoire": read_partial("repertoire"),
         "calendar": read_partial("calendar"),
         "weddings": read_partial("weddings"),
         "ratecard": read_partial("ratecard"),

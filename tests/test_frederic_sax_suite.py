@@ -903,6 +903,30 @@ class TestPerformance(unittest.TestCase):
         self.assertIn('id="photo-lightbox-modal"', self.index)
         self.assertIn('data-action="close-photo-lightbox"', self.index)
 
+    def test_repertoire_vibe_explorer_present(self):
+        self.assertIn('id="repertoire"', self.index)
+        self.assertIn('data-action="select-vibe"', self.index)
+        self.assertIn('data-action="request-vibe"', self.index)
+
+    def test_all_es_modules_parse_cleanly(self):
+        """Catch broken block comments or syntax errors in ES modules before shipping."""
+        import shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        for path in sorted(JS_DIR.glob("*.js")):
+            proc = subprocess.run(
+                [node, "--input-type=module", "--check"],
+                input=path.read_text(encoding="utf-8"),
+                text=True,
+                capture_output=True,
+            )
+            self.assertEqual(
+                0,
+                proc.returncode,
+                f"ES module syntax error in {path.name}: {proc.stderr}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

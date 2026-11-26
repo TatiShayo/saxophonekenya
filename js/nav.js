@@ -65,6 +65,7 @@ function trapFocus(event) {
   }
 }
 
+/* --------------------------------------------------------------------------
    Scroll-spy — highlight the nav link for the section in view
    -------------------------------------------------------------------------- */
 function initScrollSpy() {
@@ -99,6 +100,7 @@ function initScrollSpy() {
   for (const [section] of byId) observer.observe(section);
 }
 
+/* --------------------------------------------------------------------------
    Smooth anchor scrolling that respects the fixed navbar
    -------------------------------------------------------------------------- */
 function initAnchorScroll() {
@@ -120,6 +122,7 @@ function initAnchorScroll() {
   });
 }
 
+/* --------------------------------------------------------------------------
    WhatsApp CTAs — wired centrally so the number lives in one place
    -------------------------------------------------------------------------- */
 function initWhatsappCtAs() {
@@ -168,12 +171,22 @@ export function initNav() {
     if (e.matches) setDrawer(false);
   });
 
-  /* Subtle scroll elevation on the fixed glass navbar. */
+  /* Subtle scroll elevation on the fixed glass navbar + floating concierge pill. */
   const navBar = qs('nav');
-  if (navBar) {
-    const syncNavScroll = () => navBar.classList.toggle('nav-scrolled', window.scrollY > 36);
-    syncNavScroll();
-    onThrottledScroll(syncNavScroll);
+  const concierge = qs('#floating-concierge');
+  const contactSec = qs('#contact');
+  if (navBar || concierge) {
+    const syncScrollUI = () => {
+      const y = window.scrollY;
+      if (navBar) navBar.classList.toggle('nav-scrolled', y > 36);
+      if (concierge) {
+        const contactTop = contactSec ? contactSec.getBoundingClientRect().top : Infinity;
+        const show = y > 520 && contactTop > window.innerHeight * 0.7;
+        concierge.classList.toggle('visible', show);
+      }
+    };
+    syncScrollUI();
+    onThrottledScroll(syncScrollUI);
   }
 
   initScrollSpy();

@@ -54,8 +54,10 @@ function registerActions() {
   registerAction('fill-form-date', () => window.fillFormWithSelectedDate());
   registerAction('jump-to-calendar', () => window.jumpToCalendarPicker?.());
 
-  /* Booking */
+  /* Booking & Repertoire */
   registerAction('select-package', (element) => window.selectPackageAndScroll(element.dataset.package));
+  registerAction('select-vibe', (element) => window.selectRepertoireVibe?.(element.dataset.vibe));
+  registerAction('request-vibe', (element) => window.requestRepertoireVibe?.(element.dataset.vibeLabel, element.dataset.package));
   registerAction('open-photo', (element) => {
     const img = element.querySelector('img');
     const src = element.dataset.src || img?.currentSrc || img?.getAttribute('src') || '';

@@ -25,6 +25,7 @@ import {
 } from './utils.js';
 import { showToast } from './toast.js';
 
+/* --------------------------------------------------------------------------
    Package selection chips
    -------------------------------------------------------------------------- */
 
@@ -51,6 +52,7 @@ function selectSlotType(button, packageName) {
   showToast(`Package selected: ${pkg ? pkg.name : packageName}`);
 }
 
+/* --------------------------------------------------------------------------
    Match a package name to the closest option in the contact form
    -------------------------------------------------------------------------- */
 
@@ -110,6 +112,7 @@ function selectPackageAndScroll(packageName) {
   );
 }
 
+/* --------------------------------------------------------------------------
    "Fill booking form for this date"
    -------------------------------------------------------------------------- */
 
@@ -130,6 +133,7 @@ function fillFormWithSelectedDate() {
   showToast(`Date ${formatReadableDate(date)} set. Complete the form below.`);
 }
 
+/* --------------------------------------------------------------------------
    Direct booking form
    -------------------------------------------------------------------------- */
 
@@ -259,6 +263,41 @@ function jumpToCalendarPicker() {
 }
 
 /* --------------------------------------------------------------------------
+   Repertoire & Vibe Explorer
+   -------------------------------------------------------------------------- */
+
+function selectRepertoireVibe(vibe) {
+  if (!vibe) return;
+  for (const tab of qsa('.repertoire-tab')) {
+    const active = tab.dataset.vibe === vibe;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
+  for (const panel of qsa('.repertoire-panel')) {
+    panel.hidden = panel.id !== `vibe-panel-${vibe}`;
+  }
+}
+
+function requestRepertoireVibe(vibeLabel, packageName) {
+  if (packageName) selectMatchingOption(packageName);
+  const msg = qs('#form-message');
+  if (msg && vibeLabel) {
+    const note = `Preferred Vibe: ${vibeLabel}. Custom song requests: `;
+    if (!msg.value.includes(vibeLabel)) {
+      msg.value = msg.value.trim() ? `${note}\n${msg.value}` : note;
+    }
+  }
+  const contact = qs('#contact');
+  if (contact) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    contact.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    window.setTimeout(() => qs('#form-name')?.focus(), CONFIG.TIMING.SCROLL_FOCUS_MS);
+  }
+  showToast(`Vibe added: ${vibeLabel || 'Custom Repertoire'}`);
+}
+
+/* --------------------------------------------------------------------------
    Init
    -------------------------------------------------------------------------- */
 
@@ -299,6 +338,8 @@ export function initBooking() {
   window.openPhotoViewer = openPhotoViewer;
   window.closePhotoViewer = closePhotoViewer;
   window.jumpToCalendarPicker = jumpToCalendarPicker;
+  window.selectRepertoireVibe = selectRepertoireVibe;
+  window.requestRepertoireVibe = requestRepertoireVibe;
 }
 
 export {
